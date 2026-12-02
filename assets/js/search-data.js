@@ -147,6 +147,11 @@ ninja.data = [{
           description: "2023–2024 · Interactive greenhouse gas inventory dashboard for three Connecticut metropolitan regions, deployed on AWS",
           section: "Projects",handler: () => {
               window.location.href = "/projects/6_project.html";
+            },},{id: "projects-lane-bike-networks-of-12-066-us-cities-and-towns",
+          title: 'LANE: Bike Networks of 12,066 US Cities and Towns',
+          description: "2026 · A national dashboard of traffic stress, connectivity, and optimized bike lines for every US place with 1,000+ residents",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/7_project.html";
             },},{
       id: 'light-theme',
       title: 'Change theme to light',
