@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "LANE: Bike Networks of 12,066 US Cities and Towns"
-description: "2026 · A national dashboard of traffic stress, connectivity, and optimized bike lines for every US place with 1,000+ residents"
+description: "2026 · A national dashboard of traffic stress, connectivity, and optimized bike lines for US cities and towns of 1,000+ residents"
 img: assets/img/dashboard_lane.jpg
 importance: 1.5
 category: work
@@ -9,7 +9,7 @@ category: work
 
 ## Overview
 
-LANE (Low-stress Access Network Explorer) maps how comfortable it is to ride a bike on every street of 12,066 US cities and towns, from large cities down to towns of 1,000 residents. It is the national-scale companion to my [schematic bicycle map research](/projects/4_project.html): the same pipeline that rates each street and picks a few transit-style bike lines for one region, run for the whole country.
+LANE (Low-stress Access Network Explorer) maps how comfortable it is to ride a bike on every street of 12,066 US cities and towns with 1,000 or more residents, from the largest cities to small towns (towns under 2,500 residents are still being added). It is the national-scale companion to my [schematic bicycle map research](/projects/4_project.html): the same pipeline that rates each street and picks a few transit-style bike lines for one region, run for the whole country.
 
 **Live dashboard:** [lane.narslab.org](https://lane.narslab.org)
 
