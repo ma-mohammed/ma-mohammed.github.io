@@ -9,7 +9,7 @@ category: work
 
 ## Overview
 
-LANE (Low-stress Access Network Explorer) maps how comfortable it is to ride a bike on every street of 12,066 US cities and towns, from large cities down to towns of 1,000 residents. It is the national-scale companion to my [schematic bicycle map research](/projects/4_project/): the same pipeline that rates each street and picks a few transit-style bike lines for one region, run for the whole country.
+LANE (Low-stress Access Network Explorer) maps how comfortable it is to ride a bike on every street of 12,066 US cities and towns, from large cities down to towns of 1,000 residents. It is the national-scale companion to my [schematic bicycle map research](/projects/4_project.html): the same pipeline that rates each street and picks a few transit-style bike lines for one region, run for the whole country.
 
 **Live dashboard:** [lane.narslab.org](https://lane.narslab.org)
 
