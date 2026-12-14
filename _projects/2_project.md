@@ -8,7 +8,7 @@ category: work
 giscus_comments: false
 ---
 
-Roadway safety programs usually target individual hotspots: an intersection here, a corridor there. This project asks a different question — do whole neighborhoods share recognizable crash profiles? Using one year of state-level crash records, I classified 2,480 census tracts across Massachusetts, Connecticut, and Vermont into crash typologies with UMAP and Gaussian mixture models.
+Roadway safety programs usually target individual hotspots: an intersection here, a corridor there. This project asks a different question — do whole neighborhoods share recognizable crash profiles? Using one year of state-level crash records, I classified 2,660 census tracts across Massachusetts, Connecticut, and Vermont into crash typologies with UMAP and Gaussian mixture models.
 
 The results now live in an interactive dashboard at [crashtypology.narslab.org](https://crashtypology.narslab.org), where you can explore the region tract by tract.
 
@@ -56,7 +56,7 @@ Interpretable Machine Learning** (2025)
 
 - "Enhancing Road Safety: A Data-Driven Spatial Typology of Crashes in New
   England" - INFORMS Annual Meeting, Seattle, WA (October 2024)
-- "A Spatial Typology Analysis of Crash Characteristics across 2480 Census
+- "A Spatial Typology Analysis of Crash Characteristics across 2,660 Census
   Tracts" - TRB Annual Meeting, Washington, D.C. (January 2025, poster)
 - "A Roadway Crash Typology Enables Targeted Interventions" - NEUTC Symposium &
   Leadership Summit, Norwich University, VT (February 2025, poster)

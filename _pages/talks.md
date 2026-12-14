@@ -24,6 +24,6 @@ nav_order: 6
 |------|-----------|-------|----------|
 | 2025 | INFORMS Annual Meeting | Optimizing and Deploying Schematic Bicycle Maps with MILP and User Input | Atlanta, GA |
 | 2025 | NEUTC Symposium | A Roadway Crash Typology of Census Tracts Enables Targeted Interventions via Interpretable Machine Learning | Northfield, VT |
-| 2025 | TRB Annual Meeting | A Spatial Typology Analysis of Crash Characteristics across 2,480 Census Tracts | Washington, D.C. |
+| 2025 | TRB Annual Meeting | A Spatial Typology Analysis of Crash Characteristics across 2,660 Census Tracts | Washington, D.C. |
 | 2022 | TRB Annual Meeting | Trip Pattern Typologies in The Pioneer Valley Bus Transit System | Washington, D.C. |
 | 2022 | MassDOT Transportation Innovation Conference | Efficient Extraction of Spatiotemporal Bus Passenger Trip Patterns in the Pioneer Valley Bus Transit System | Worcester, MA |

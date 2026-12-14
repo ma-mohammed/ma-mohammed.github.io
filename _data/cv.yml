@@ -40,6 +40,7 @@
 - title: Awards and Honors
   type: list
   contents:
+    - NEUTC Student of the Year, University of Massachusetts Amherst (2026)
     - CEE Departmental Fellowship, University of Massachusetts Amherst (2023)
     - Graduate School Travel Awards, University of Massachusetts Amherst (2022 - 2024)
     - First Class Honors (Summa Cum Laude Equivalent), BSc Civil Engineering, University of Khartoum (2018)
@@ -50,6 +51,7 @@
   contents:
     - title: Journal Articles (Published)
       items:
+        - 'Abdalazeem, M., Christofa, E., Barchers, C., and Oke, J. (2026). Towards unified design rules for schematic micromobility maps. <i>Environment and Planning B: Urban Analytics and City Science</i>. In press.'
         - 'Abdalazeem, M., Ruger, A., Christofa, E., and Oke, J. (2026). Can metro-style schematic maps induce micromobility ridership? A Bayesian latent class ordered logistic analysis. <i>Data Science for Transportation</i>, 8, 30. <a href="https://doi.org/10.1007/s42421-026-00172-6">DOI</a>'
         - 'Ruger, A., Abdalazeem, M., Christofa, E., and Oke, J. (2026). Explainable Data-Driven Multi-Filter Framework for Bot Detection in Incentivized Online Surveys. <i>Data Science for Transportation</i>, 8, 21. <a href="https://doi.org/10.1007/s42421-026-00158-4">DOI</a>'
         - 'Abdalazeem, M., Altayb, G., Christofa, E., and Oke, J. (2026). Maps are good but are simpler maps better? Insights on urban bicycling in the US. <i>Environmental Research Communications</i>, 8(2), 025004. <a href="https://doi.org/10.1088/2515-7620/ae3945">DOI</a>'
@@ -61,9 +63,6 @@
     - title: Conference Papers
       items:
         - 'Abdalazeem, M., Mohammed, O., Ibrahim, M., and Osman, H. G. (2020). Khartoum sky trains network: A study on implementing caterpillar trains concept in Khartoum. <i>MATEC Web of Conferences</i>, 308, 02003. <a href="https://doi.org/10.1051/matecconf/202030802003">DOI</a>'
-    - title: Under Review
-      items:
-        - 'Abdalazeem, M., Christofa, E., Barchers, C., and Oke, J. Toward Unified Design Rules for Schematic Bicycle Maps. <i>Environment and Planning B: Urban Analytics and City Science</i>.'
     - title: In Preparation
       items:
         - Abdalazeem, M., Demers, J., Christofa, E., and Oke, J. A Unified Geospatial Data Pipeline and Detection Algorithm for Bicycle Routes from Heterogeneous Network Data.
@@ -87,7 +86,7 @@
       items:
         - 'Abdalazeem, M., Christofa, E., and Oke, J. (2025). Optimizing and Deploying Schematic Bicycle Maps with MILP and User Input. <i>INFORMS Annual Meeting, Atlanta, GA.</i>'
         - 'Abdalazeem, M., and Oke, J. (2025). A Roadway Crash Typology of Census Tracts Enables Targeted Interventions via Interpretable Machine Learning. <i>NEUTC Symposium, Norwich University, Northfield, VT.</i>'
-        - 'Abdalazeem, M., and Oke, J. (2025). A Spatial Typology Analysis of Crash Characteristics across 2,480 Census Tracts. <i>TRB Annual Meeting, Washington, D.C.</i>'
+        - 'Abdalazeem, M., and Oke, J. (2025). A Spatial Typology Analysis of Crash Characteristics across 2,660 Census Tracts. <i>TRB Annual Meeting, Washington, D.C.</i>'
         - 'Abdalazeem, M., and Oke, J. (2022). Trip Pattern Typologies in The Pioneer Valley Bus Transit System. <i>TRB Annual Meeting, Washington, D.C.</i>'
         - 'Abdalazeem, M., and Oke, J. (2022). Efficient Extraction of Spatiotemporal Bus Passenger Trip Patterns in the Pioneer Valley Bus Transit System. <i>MassDOT Transportation Innovation Conference, Worcester, MA.</i>'
 
@@ -106,10 +105,10 @@
             - "Formulated a mixed-integer linear program that selects bicycle map routes from street and trail networks under safety, connectivity, and user-preference constraints."
             - "Built a bot detection pipeline for online surveys that combines platform signals, browser fingerprinting, timing checks, and an XGBoost validation model."
             - "<i>Funding: Armstrong Fund for Science, 2024-2026 (PI: J. Oke, co-PI: E. Christofa); NSF REU, 2023-2026.</i>"
-            - "<i>3 journal articles published, 1 under review, 3 in preparation.</i>"
+            - "<i>4 journal articles published (1 in press), 3 in preparation.</i>"
         - title: "<b>Spatial Crash Typology and Risk Prediction</b>"
           contents:
-            - "Classified 2,480 New England census tracts into crash types with UMAP and Gaussian mixture models, using one year of state-level crash records."
+            - "Classified 2,660 New England census tracts into crash types with UMAP and Gaussian mixture models, using one year of state-level crash records."
             - "Linked patterns in crash frequency and severity to roadway geometry, land use, and socioeconomic conditions across urban, suburban, and rural tracts."
             - "Trained XGBoost models with SHAP interpretation to predict crash risk within each type and show which factors drive risk where, informing where safety interventions should go."
             - "<i>Funding: New England University Transportation Center (NEUTC), 2024-2025 (PI: J. Oke).</i>"

@@ -1,13 +1,16 @@
 %======================================================
-% Industry CV --- Mohammed Abdalazeem
-% Revised for transportation consulting / analytics firms
+% Industry Resume (2 pages) --- Mohammed Abdalazeem
+% Target roles: transportation planning, transportation
+% data analysis, transportation data science
+% Template: same style as academic CV (US Letter)
 %======================================================
 
-\documentclass[10pt, a4paper]{article}
+\documentclass[10pt, letterpaper]{article}
 
 % ---- Packages ----
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{lmodern}
 \usepackage{microtype}
 \usepackage[english]{babel}
 \usepackage{geometry}
@@ -20,6 +23,7 @@
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \usepackage{fontawesome5}
+\usepackage{academicons}
 \usepackage{orcidlink}
 \usepackage{tikz}
 \usepackage{calc}
@@ -27,6 +31,7 @@
 \usepackage{parskip}
 \usepackage{multicol}
 \usepackage[most]{tcolorbox}
+\usepackage{needspace}
 
 % ---- Page geometry ----
 \geometry{
@@ -34,11 +39,13 @@
   left=1.8cm, right=1.8cm
 }
 
-% ---- Colors (near-black for B&W printing) ----
-\definecolor{accent}{HTML}{1A1A1A}
-\definecolor{accentlight}{HTML}{444444}
-\definecolor{rule}{HTML}{1A1A1A}
+% ---- Colors ----
+\definecolor{accent}{HTML}{1A3A5C}      % deep navy
+\definecolor{accentlight}{HTML}{2B6CB0} % medium blue (links)
+\definecolor{rule}{HTML}{1A3A5C}
 \definecolor{subtle}{HTML}{555555}
+\definecolor{doibg}{HTML}{2B6CB0}
+\definecolor{light}{HTML}{F0F4F8}
 
 % ---- Hyperref ----
 \hypersetup{
@@ -49,9 +56,10 @@
   pdfborderstyle={/S/U/W 0}
 }
 
+% Command to force white links inside the header banner
 \newcommand{\whitelink}[2]{\href{#1}{\color{white}#2}}
 
-% ---- Fonts ----
+% ---- Fonts: Use Source Sans Pro ----
 \usepackage[default]{sourcesanspro}
 \urlstyle{same}
 
@@ -61,6 +69,26 @@
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[C]{\small\color{subtle}\thepage}
 \setlength{\footskip}{20pt}
+
+% ---- DOI badge ----
+\DeclareRobustCommand{\doi}[1]{%
+  \href{https://doi.org/#1}{%
+    \tikz[baseline=(t.base)]{
+      \node[rectangle, rounded corners=2pt, fill=doibg,
+            inner xsep=4pt, inner ysep=2pt,
+            text=white, font=\sffamily\bfseries\fontsize{6.5}{6.5}\selectfont] (t) {DOI};
+    }%
+  }%
+}
+
+% ---- Status "button" badge (e.g., In print / Under review) ----
+\DeclareRobustCommand{\statusbadge}[1]{%
+  \tikz[baseline=(t.base)]{
+    \node[rectangle, rounded corners=2pt, fill=accentlight,
+          inner xsep=5pt, inner ysep=2pt,
+          text=white, font=\sffamily\bfseries\fontsize{6.5}{6.5}\selectfont] (t) {#1};
+  }%
+}
 
 % ---- Section style ----
 \titleformat{\section}
@@ -76,9 +104,11 @@
 \setlist{noitemsep, topsep=2pt, parsep=1pt}
 \setlist[itemize,1]{label={\color{accent}\textbullet}, leftmargin=1.4em}
 \setlist[itemize,2]{label={\color{subtle}\textendash}, leftmargin=1.8em}
-\setlist[enumerate,1]{leftmargin=1.8em, label=\arabic*., itemsep=3pt, topsep=2pt}
+\setlist[enumerate,1]{leftmargin=1.6em, label=\arabic*.}
 
 % ---- Custom commands ----
+
+% Entry heading: Role + Date on one line, Place + Location on second
 \newcommand{\entry}[4]{%
   \noindent
   \begin{tabularx}{\linewidth}{@{}X@{\hspace{4pt}}r@{}}
@@ -87,10 +117,35 @@
   \end{tabularx}\vspace{2pt}%
 }
 
+% Project heading inside an experience entry: Title (left) + Sponsor and dates (right)
+\newcommand{\project}[2]{%
+  \needspace{5\baselineskip}%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X@{\hspace{4pt}}r@{}}
+    \textbf{#1} & \textit{\small\color{subtle}#2}
+  \end{tabularx}\vspace{1pt}%
+}
+
+% One-line education entry: Degree + Date, Institution + Location
+\newcommand{\eduline}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X@{\hspace{4pt}}r@{}}
+    \textbf{#1}, \textit{\small\color{subtle}#3} & \textit{\small\color{subtle}#2}
+  \end{tabularx}\vspace{1pt}%
+}
+
+% Skill row
 \newcommand{\skill}[2]{%
   \noindent\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}@{\hspace{4pt}}X@{}}
     \textbf{#1} & #2
   \end{tabularx}\vspace{1pt}%
+}
+
+% Numbered publication list with slight indent
+\newenvironment{publist}{%
+  \begin{enumerate}[leftmargin=1.8em, label=\arabic*., itemsep=3pt, topsep=2pt]
+}{%
+  \end{enumerate}
 }
 
 %======================================================
@@ -98,7 +153,7 @@
 %======================================================
 
 % ============================================================
-%  HEADER
+%  HEADER --- tcolorbox bleeds to paper edges on all sides
 % ============================================================
 \begin{tcolorbox}[
   enhanced,
@@ -112,6 +167,7 @@
 ]
   \vspace{0.5cm}\hspace{1.8cm}%
   \begin{minipage}[c]{\dimexpr\paperwidth - 3.6cm\relax}
+    % Row 1: Name (left) | Phone + Email (right)
     \noindent
     \begin{minipage}[t]{0.62\linewidth}
       \vspace{0pt}%
@@ -127,157 +183,120 @@
         \faEnvelope\enspace\whitelink{mailto:mamohammed@umass.edu}{mamohammed@umass.edu}%
       }
     \end{minipage}
-    \vspace{5pt}
+    \vspace{3pt}
+    % Row 2: Links
     {\color{white}\small
       \faGlobe\enspace\whitelink{https://mabdalazeem.com}{mabdalazeem.com}\hspace{1.4em}%
       \faGithub\enspace\whitelink{https://github.com/ma-mohammed}{ma-mohammed}\hspace{1.4em}%
-      \faLinkedin\enspace\whitelink{https://www.linkedin.com/in/mohammed-alameen/}{mohammed-alameen}%
+      \faLinkedin\enspace\whitelink{https://www.linkedin.com/in/mohammed-alameen/}{mohammed-alameen}\hspace{1.4em}%
+      \faGraduationCap\enspace\whitelink{https://scholar.google.com/citations?user=gHxllswAAAAJ\&hl=en}{Google Scholar}%
     }
   \end{minipage}\hspace{1.8cm}%
-  \vspace{0.5cm}
+  \vspace{0.3cm}
 \end{tcolorbox}
 
-\vspace{0.5cm}
+\vspace{0.3cm}
 
 % ============================================================
-\section{EDUCATION}
+\section{SUMMARY}
 % ============================================================
 
-\entry{University of Massachusetts Amherst}{Expected Sep 2026}
-      {PhD in Civil Engineering (Transportation Systems)}{Amherst, MA}
-\begin{itemize}
-  \item Dissertation: \textit{Machine Learning for Transit OD Inference, Crash Risk Prediction, and Bicycle Network Optimization}
-  \item Advisor: Dr.\ Jimi Oke \quad|\quad GPA: 3.92 \quad|\quad CEE Departmental Fellowship (2023)
-\end{itemize}
-\vspace{3pt}
-\entry{University of Massachusetts Amherst}{December 2025 / May 2024}
-      {MS in Computer Science (GPA: 3.71) \quad|\quad MS in Civil Engineering (GPA: 3.92)}{Amherst, MA}
-\vspace{3pt}
-\entry{University of Khartoum}{November 2018}
-      {BSc in Civil Engineering, First Class Honors}{Khartoum, Sudan}
+% Transportation data scientist finishing a PhD in Civil Engineering (Transportation Systems) in Fall 2026, with an MS in Computer Science. Six years building data pipelines, models, and dashboards in Python, SQL, and GIS from transit fare data, road and trail networks, survey data, and crash records. Main work includes origin-destination estimation and an interactive ridership dashboard for a 40+ route regional bus network, and a bicycle map project covering network data processing, route optimization, and a national rider survey.
+Transportation analyst finishing a PhD in Civil Engineering (Transportation Systems) in Fall 2026, with an MS in Computer Science. Six years analyzing transit ridership and bicycle networks with Python, SQL, and GIS. Work includes origin-destination estimation and an interactive ridership dashboard for a 40+ route regional bus network, and a bicycle map project covering network data processing, route selection, and a national rider survey. Seeking transportation analyst, planning, or data science roles.
 
-% ============================================================
-\section{RESEARCH \& PROJECT EXPERIENCE}
-% ============================================================
-
-\entry{Graduate Research Assistant}{Jan 2021 -- Present}
-      {University of Massachusetts Amherst}{Amherst, MA, USA}
-
-\vspace{4pt}
-\textbf{Transit OD Inference from Mobile Ticketing Data (PVTA)}
-\begin{itemize}
-  \item Built an ML pipeline to infer complete origin-destination-transfer matrices from boarding-only mobile ticketing records across a 40+ route regional bus network, reducing MAE by 70\% and SMAPE by 85\% over baseline trip-chaining models.
-  \item Modeled passenger behavioral heterogeneity across 40,000+ weekly riders using hierarchical clustering and dynamic time warping, producing seasonal rider typologies.
-  \item Deployed a public-facing interactive OD dashboard for PVTA (\href{https://pvtaodx.narslab.org}{pvtaodx.narslab.org}), built with Plotly Dash, containerized and hosted on AWS Lightsail.
-\end{itemize}
-
-\vspace{4pt}
-\textbf{Spatial Crash Typology and Risk Prediction (New England)}
-\begin{itemize}
-  \item Integrated crash records, roadway geometry, land use, and socioeconomic attributes for 2,480 New England census tracts. Applied UMAP and Gaussian mixture modeling to classify tracts into safety typologies.
-  \item Developed XGBoost predictive models with SHAP-based interpretation to forecast crash risk by typology and identify high-impact features for targeted safety interventions.
-\end{itemize}
-
-\vspace{4pt}
-\textbf{Schematic Bicycle Map Design and Micromobility Behavior}
-\begin{itemize}
-  \item Analyzed schematic bicycle map adoption patterns across 684 US urban counties using Bayesian mixture modeling, XGBoost, and SHAP, producing three county typologies to inform national map design guidance.
-  \item Built a MILP optimization framework to select optimal bicycle network routes for schematic mapping, balancing safety, connectivity, and user-preference constraints across street and trail networks.
-  \item Designed and deployed an incentivized stated preference survey to quantify cyclist and micromobility rider preferences. Developed a Bayesian latent class ordered logistic model to estimate heterogeneous ridership responses to map design conditions.
-  \item Developed a multi-filter bot detection pipeline (browser fingerprinting, timing analysis, XGBoost) for survey data quality control. Methodology published in \textit{Data Science for Transportation}.
-\end{itemize}
-
-\vspace{4pt}
-\textbf{Regional Emissions Scenario Discovery (Connecticut)}
-\begin{itemize}
-  \item Contributed to a scenario discovery framework for robust regional emissions mitigation planning. Results published in \textit{Environmental Research Communications} (2026).
-  \item Built and deployed a public-facing GHG inventory dashboard for Connecticut Councils of Governments (\href{https://ctghginventory.narslab.org}{ctghginventory.narslab.org}) using Apache Superset connected to a SQL database on a Linux server, hosted on AWS Lightsail.
-\end{itemize}
-
-% % ============================================================
-\section{SELECTED PUBLICATIONS}
-% ============================================================
-
-\noindent{\small $^\dagger$ Corresponding author. \quad Full list: \href{https://mabdalazeem.com}{mabdalazeem.com}}
-
-\vspace{4pt}
-\begin{enumerate}
-  \item \textbf{Abdalazeem, M.}$^\dagger$ \& Oke, J. (2025). A roadway crash typology of census tracts enables targeted interventions via interpretable machine learning. \textit{Data Science for Transportation}, 7, 14.
-
-  \item \textbf{Abdalazeem, M.}$^\dagger$, Altayb, G., Christofa, E., \& Oke, J. (2026). Maps are good but are simpler maps better? Insights on urban bicycling in the US. \textit{Environmental Research Communications}, 8(2), 025004.
-
-  \item \textbf{Abdalazeem, M.}$^\dagger$ \& Oke, J. (2024). Enhanced seasonal typology-informed transit trip chaining via mobile boarding and survey data. \textit{Data Science for Transportation}, 6, 19.
-
-  \item Zhao, P., Mega, J., \textbf{Abdalazeem, M.}, Arabi, M., Barchers, C.~V., \& Oke, J. (2026). Scenario discovery framework aids robust regional emissions mitigation planning. \textit{Environmental Research Communications}, 8(3), 031008.
-\end{enumerate}
-
-
-% ============================================================
-\section{CONFERENCE PRESENTATIONS}
-% ============================================================
-
-\begin{itemize}
-  \item A Typology-Informed OD-Transfer Model for a Bus Transit Network using Mobile Ticketing Data. \textit{TRB Annual Meeting}, 2025 \hfill \textit{Lectern}
-  \item Data-Driven Spatial Crash Typology of Census Tracts in New England. \textit{INFORMS Annual Meeting}, 2024 \hfill \textit{Lectern}
-  \item Optimizing and Deploying Schematic Bicycle Maps with MILP and User Input. \textit{INFORMS Annual Meeting}, 2025 \hfill \textit{Poster}
-  \item A Spatial Typology Analysis of Crash Characteristics across 2,480 Census Tracts. \textit{TRB Annual Meeting}, 2025 \hfill \textit{Poster}
-  \item Typology-Enhanced OD-Transfer Inference from Mobile Boarding Observations. \textit{INFORMS Annual Meeting}, 2023 \hfill \textit{Lectern}
-  \item Spatiotemporal Trip Chaining for Open Mobile Fare Collection Systems. \textit{TRB Annual Meeting}, 2023 \hfill \textit{Lectern}
-\end{itemize}
-
-% % ============================================================
-\section{TEACHING \& MENTORSHIP}
-% ============================================================
-
-\entry{Teaching Assistant, CE-ENGIN 260: Probability \& Statistics for Civil Engineers}{Fall 2024, Fall 2025}
-      {University of Massachusetts Amherst}{Amherst, MA}
-\begin{itemize}
-  \item Led lab sessions, delivered lectures, and held weekly office hours for cohorts of \textasciitilde160 students each semester.
-\end{itemize}
-
-\vspace{3pt}
-\entry{Teaching Assistant, CE-ENGIN 310: Transportation Systems}{Fall 2023}
-      {University of Massachusetts Amherst}{Amherst, MA}
-\begin{itemize}
-  \item Prepared problem sets and supported students in network planning and traffic flow analysis.
-\end{itemize}
-
-\vspace{4pt}
-\textbf{Research Mentorship, NSF REU Program} (Summers 2023, 2024, 2025)
-\begin{itemize}
-  \item Mentored three undergraduate researchers in transportation data analysis and programming. All three contributed to peer-reviewed research outputs.
-\end{itemize}
 
 % ============================================================
 \section{TECHNICAL SKILLS}
 % ============================================================
 
-\skill{Languages \& Tools}{Python, SQL, Git/GitHub}
-\skill{Data \& ML}{Scikit-learn, XGBoost, Pandas, Matplotlib, Plotly Dash, Apache Superset}
-\skill{Geospatial}{GeoPandas, QGIS, census-level spatial analysis, transit network analysis}
-\skill{Statistics}{Bayesian inference, mixture models, latent class analysis, spatial econometrics}
-\skill{ML Methods}{Gradient boosting, unsupervised clustering, dimensionality reduction, SHAP}
+\skill{Programming \& Tools}{Python (Pandas, GeoPandas, OSMnx, Scikit-learn, XGBoost, NumPyro, Gurobi), SQL, Git, AWS (dashboard deployment), QGIS, ArcGIS Pro (mapping and figures)}
+\skill{Transportation Data}{Mobile ticketing and fare data, GTFS, OpenStreetMap, US Census (ACS), state crash records, survey microdata}
+\skill{Transportation}{Origin-destination estimation, trip chaining, transit ridership analysis, bicycle network analysis, bicycle map design, road safety analysis}
+\skill{Statistics \& ML}{Clustering and rider segmentation, gradient boosting, interpretable ML (SHAP), Bayesian mixture and latent class models}
 \skill{Optimization}{Mixed-integer linear programming, network optimization}
-\skill{Survey Methods}{Stated preference design, incentivized panel deployment, data quality assurance}
-\skill{Infrastructure}{AWS Lightsail (cloud deployment), Linux server administration}
-\skill{Transportation}{Transit demand modeling, OD inference, crash risk modeling, micromobility}
+\skill{Surveys}{Survey design and deployment, bot detection, response quality checks}
 
 % ============================================================
-\section{PROFESSIONAL SERVICE \& AFFILIATIONS}
+\section{EXPERIENCE}
 % ============================================================
 
+\entry{Graduate Research Assistant}{Jan 2021 -- Present}
+      {NARS Laboratory, University of Massachusetts Amherst}{Amherst, MA}
+\vspace{3pt}
+\project{Transit Origin-Destination Estimation from Mobile Ticketing Data}{Pioneer Valley Transit Authority, 2021 -- 2023}
 \begin{itemize}
-  \item Peer reviewer for 9+ journals including \textit{npj Environmental Social Sciences}, \textit{Journal of Transportation Engineering} (ASCE), \textit{Scientific Reports}, and \textit{Data Science for Transportation}. TRB annual conference paper reviewer (2022, 2023, 2025).
-  \item Treasurer, Graduate Student Association, Dept.\ of Civil \& Environmental Engineering, UMass Amherst (2023--2024).
-  \item Member: ITE, ASCE, INFORMS, IEEE.
+  \item Inferred boarding stops and built trip records from noisy, boarding-only mobile ticketing data on PVTA's \textbf{40+ route bus network}.
+  \item Clustered \textbf{40,000+ weekly riders} into four passenger types by their weekly travel patterns, and profiled each type by trip length, timing, seasonality, location, and fare type.
+  \item Built a trip chaining model that estimates where riders get off and transfer, calibrated by passenger type and season using the agency's onboard survey data, to produce \textbf{origin-destination-transfer matrices}.
+  \item Built an \textbf{interactive origin-destination dashboard}, deployed it on AWS, and presented it to PVTA staff.
+\end{itemize}
+
+\vspace{5pt}
+\project{Bicycle Map Design and Micromobility Behavior}{Armstrong Fund for Science; NSF REU, 2023 -- Present}
+\begin{itemize}
+  \item Built a Python \textbf{geospatial data pipeline} that assembles bicycle networks from OpenStreetMap, census, GTFS, point-of-interest, and elevation data, and scaled it from a three-town study area to 6,790 US cities.
+  \item Formulated a \textbf{mixed-integer linear program} (Gurobi) that selects bicycle routes for a map under safety, connectivity, and user-preference constraints.
+  \item Built a \textbf{national inventory of bicycle maps} for 684 US urban counties, grouped counties by the maps they offer with a mixture model, and related map availability to cycling with XGBoost and SHAP.
+  \item Designed and deployed an \textbf{incentivized national survey} of cyclists and micromobility riders on map design, and modeled their stated intention to ride with a Bayesian latent class ordered logit that separates riders into groups with different design preferences.
+  \item Built an 11-filter \textbf{bot detection pipeline} for the survey (platform signals, browser fingerprinting, timing checks) with an XGBoost validation model at 99.5\% accuracy.
+  \item Evaluated six published bicycle maps against transit map design principles to derive \textbf{design rules for schematic bicycle maps}.
+\end{itemize}
+
+\vspace{5pt}
+\project{Spatial Crash Typology and Risk Prediction}{New England University Transportation Center, 2024 -- 2025}
+\begin{itemize}
+  \item Grouped \textbf{2,660 New England census tracts} into crash types using UMAP and Gaussian mixture models on state crash records, and linked crash frequency and severity to roadway, land use, and socioeconomic conditions.
+  \item Trained XGBoost models with SHAP to predict crash risk within each type, and built an \textbf{interactive dashboard} of the results.
+\end{itemize}
+
+\vspace{5pt}
+\begin{itemize}
+  \item Results published in \textbf{9 peer-reviewed journal articles} (1 in press) and presented at the TRB and INFORMS annual meetings and the MassDOT Transportation Innovation Conference (\href{https://scholar.google.com/citations?user=gHxllswAAAAJ\&hl=en}{Google Scholar}).
+\end{itemize}
+
+\vspace{6pt}
+\entry{Teaching Assistant}{Fall 2023 -- Present}
+      {University of Massachusetts Amherst}{Amherst, MA}
+\begin{itemize}
+  \item CE-ENGIN 260, Probability \& Statistics for Civil Engineers (Fall 2024 -- Present): lead lab sections and office hours for about \textbf{160 students} per semester, and write solution guides and grading rubrics.
+  \item CE-ENGIN 310, Transportation Systems (Fall 2023): prepared problem sets on traffic flow, capacity analysis, and signal control.
+\end{itemize}
+
+\vspace{4pt}
+\entry{Teaching Assistant, Department of Civil Engineering}{Nov 2018 -- Dec 2020}
+      {University of Khartoum}{Khartoum, Sudan}
+\begin{itemize}
+  \item Led tutorials for five undergraduate courses, including Highway Engineering and Reinforced Concrete Design, and supervised lab sessions on water quality analysis and material testing.
 \end{itemize}
 
 % ============================================================
-\section{AWARDS}
+\section{EDUCATION}
 % ============================================================
+
+\eduline{PhD in Civil Engineering (Transportation Systems)}{Jan 2021 -- Expected Fall 2026}{University of Massachusetts Amherst}{Amherst, MA}
+\eduline{MS in Computer Science}{Sep 2023 -- Dec 2025}{University of Massachusetts Amherst}{Amherst, MA}
+\eduline{MS in Civil Engineering}{Jan 2021 -- May 2024}{University of Massachusetts Amherst}{Amherst, MA}
+\eduline{BSc in Civil Engineering, First Class Honors}{Sep 2013 -- Nov 2018}{University of Khartoum}{Khartoum, Sudan}
+
+% ============================================================
+\section{MENTORING \& LEADERSHIP}
+% ============================================================
+
 \begin{itemize}
-  \item Graduate School Travel Awards (2022, 2023, 2024)
-  \item First Class Honors (Summa Cum Laude Equivalent), BSc Civil Engineering, University of Khartoum (2018)
+  \item Mentored five undergraduate researchers, four through the NSF REU program (2023--2026); two of their projects became co-authored journal articles.
+  \item Coordinator, Graduate Writing Lab, College of Engineering, UMass Amherst (Spring 2025).
+  \item Treasurer, CEE Graduate Student Association, UMass Amherst (2021--2022).
+\end{itemize}
+
+% ============================================================
+\section{PROFESSIONAL ACTIVITIES}
+% ============================================================
+
+\begin{itemize}
+  \item Peer reviewer for nine journals (Springer Nature, Nature Publishing Group, ASCE) and the TRB Annual Meeting (2022--2026).
+  \item Member of the Institute of Transportation Engineers (ITE), ASCE, INFORMS, and IEEE.
+  \item NEUTC Student of the Year, UMass Amherst (2026).
+  \item CEE Departmental Fellowship, UMass Amherst (2023).
 \end{itemize}
 
 \end{document}

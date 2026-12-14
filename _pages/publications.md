@@ -19,10 +19,6 @@ nav_order: 2
 
 {% bibliography --group_by none --query @*[pubstatus=conference]* %}
 
-<h2>Under Review</h2>
-
-{% bibliography --group_by none --query @*[pubstatus=review]* %}
-
 <h2>In Preparation</h2>
 
 {% bibliography --group_by none --query @*[pubstatus=preparation]* %}
